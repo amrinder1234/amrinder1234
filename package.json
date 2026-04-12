@@ -1,0 +1,12 @@
+{
+  "name": "superpowers",
+  "version": "1.0.0",
+  "description": "A plugin system that gives your app superpowers",
+  "main": "src/index.js",
+  "scripts": {
+    "start": "node src/index.js",
+    "test": "node test/test.js"
+  },
+  "keywords": ["plugin", "superpowers", "extensible"],
+  "license": "MIT"
+}
