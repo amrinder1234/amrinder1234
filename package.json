@@ -7,6 +7,17 @@
     "start": "node src/index.js",
     "test": "node test/test.js"
   },
-  "keywords": ["plugin", "superpowers", "extensible"],
-  "license": "MIT"
+  "keywords": [
+    "plugin",
+    "superpowers",
+    "extensible"
+  ],
+  "license": "MIT",
+  "dependencies": {
+    "@remotion/cli": "^4.0.448",
+    "@remotion/player": "^4.0.448",
+    "react": "^19.2.5",
+    "react-dom": "^19.2.5",
+    "remotion": "^4.0.448"
+  }
 }
