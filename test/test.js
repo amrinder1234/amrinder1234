@@ -89,6 +89,45 @@ pm5.register({ name: "findme", version: "3.0.0" });
 assert(pm5.getPlugin("findme").version === "3.0.0", "Should find plugin by name");
 assert(pm5.getPlugin("nope") === null, "Should return null for unknown plugin");
 
-// Summary
-console.log(`\n---\nResults: ${passed} passed, ${failed} failed`);
-process.exit(failed > 0 ? 1 : 0);
+// Test: gemini plugin
+console.log("\n# Gemini Plugin");
+const geminiPlugin = require("../plugins/gemini-plugin");
+assert(geminiPlugin.name === "gemini", "Gemini plugin should have name 'gemini'");
+
+const extracted = geminiPlugin._internal.extractText({
+  candidates: [{ content: { parts: [{ text: "hello " }, { text: "world" }] } }],
+});
+assert(extracted === "hello world", `extractText should join parts, got "${extracted}"`);
+
+assert(
+  geminiPlugin._internal.extractText({}) === "",
+  "extractText should return '' for malformed response"
+);
+
+(async () => {
+  const prevKey = process.env.GEMINI_API_KEY;
+  delete process.env.GEMINI_API_KEY;
+  let missingKeyThrew = false;
+  try {
+    await geminiPlugin._internal.generate("hi");
+  } catch (e) {
+    missingKeyThrew = /missing API key/i.test(e.message);
+  }
+  if (prevKey !== undefined) process.env.GEMINI_API_KEY = prevKey;
+  assert(missingKeyThrew, "generate() should throw when GEMINI_API_KEY is missing");
+
+  const pmG = new PluginManager();
+  pmG.register(geminiPlugin);
+  assert(
+    typeof pmG.gemini?.generate === "function",
+    "Gemini plugin should attach manager.gemini.generate"
+  );
+  assert(
+    pmG.getPlugin("gemini") !== null,
+    "Gemini plugin should be registered on the manager"
+  );
+
+  // Summary
+  console.log(`\n---\nResults: ${passed} passed, ${failed} failed`);
+  process.exit(failed > 0 ? 1 : 0);
+})();

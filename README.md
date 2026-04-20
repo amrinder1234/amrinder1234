@@ -42,6 +42,30 @@ module.exports = {
 | `manager.listPlugins()` | List all plugins |
 | `manager.getPlugin(name)` | Get a plugin by name |
 
+## Gemini Plugin
+
+Ships with a `gemini` plugin that integrates Google's Gemini API.
+
+Set your key (never commit it):
+
+```bash
+export GEMINI_API_KEY=your-key-here
+```
+
+Use it through the plugin manager:
+
+```js
+const text = await manager.runHookWaterfall(
+  "gemini:complete",
+  "Explain how AI works in a few words"
+);
+
+// or directly:
+const { text } = await manager.gemini.generate("Hello, Gemini");
+```
+
+Options: `{ model, apiKey, host, generationConfig }`. Defaults to `gemini-flash-latest`.
+
 ## Testing
 
 ```bash
