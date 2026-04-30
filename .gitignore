@@ -1,0 +1,8 @@
+.env
+__pycache__/
+*.pyc
+.outlook_checker_cache.json
+*.egg-info/
+dist/
+build/
+.pytest_cache/
